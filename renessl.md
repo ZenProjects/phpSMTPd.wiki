@@ -1,4 +1,4 @@
-_from http://rene.bz/setting-smtp-authentication-over-tls-postfix/ of Rene Cunningham._
+_from disappeared page [http://rene.bz/setting-smtp-authentication-over-tls-postfix/](https://web.archive.org/web/20150502055817/http://rene.bz/setting-smtp-authentication-over-tls-postfix) of Rene Cunningham._
 
 # Setting up SMTP Authentication over TLS with Postfix
 
