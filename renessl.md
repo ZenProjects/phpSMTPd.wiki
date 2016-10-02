@@ -57,12 +57,12 @@ Once [CAcert.org](http://www.cacert.org/) generates a signed certificate (which 
 Check what Postfix currently supports. This is done by using the SMTP command, [EHLO](http://cr.yp.to/smtp/ehlo.html) which displays the mail servers capabilities.
 
 ```
-$ **telnet mail.terdmonk.com 25**
+$ telnet mail.terdmonk.com 25
 Trying 202.86.52.14...
 Connected to mail.terdmonk.com.
 Escape character is '^]'.
 220 mail.terdmonk.com ESMTP
-**EHLO terdmonk.com**
+EHLO terdmonk.com
 250-mail.terdmonk.com
 250-PIPELINING
 250-SIZE 10240000
@@ -113,12 +113,12 @@ Reload postfix
 And now test what capabilities your SMTP server has.
 
 ```
-# **telnet mail.terdmonk.com 25**
+# telnet mail.terdmonk.com 25
 Trying 202.86.52.14...
 Connected to mail.terdmonk.com.
 Escape character is '^]'.
 220 mail.terdmonk.com ESMTP
-**EHLO terdmonk.com**
+EHLO terdmonk.com
 250-mail.terdmonk.com
 250-PIPELINING
 250-SIZE 10240000
@@ -195,12 +195,12 @@ smtpd_recipient_restrictions    = permit_sasl_authenticated
 Once Postfix is configured to use SASL you should see a few more capabilities when connecting to port 25 and running the EHLO command
 
 ```
-$ **telnet mail.terdmonk.com 25**
+$ telnet mail.terdmonk.com 25
 Trying 202.86.52.14...
 Connected to mail.terdmonk.com.
 Escape character is '^]'.
 220 mail.terdmonk.com ESMTP
-**EHLO terdmonk.com**
+EHLO terdmonk.com
 250-mail.terdmonk.com
 250-PIPELINING
 250-SIZE 10240000
@@ -246,12 +246,12 @@ $ perl -MMIME::Base64 -e 'print encode_base64("\000insert_username_here\000inser
 _Replace insert_username_here and insert_password_here with the username and password you used when creating the SASL account_
 
 ```
-$ **telnet mail.terdmonk.com 25**
+$ telnet mail.terdmonk.com 25
 Trying 202.86.52.14...
 Connected to mail.terdmonk.com.
 Escape character is '^]'.
 220 mail.terdmonk.com ESMTP
-**EHLO terdmonk.com**
+EHLO terdmonk.com
 250-mail.terdmonk.com
 250-PIPELINING
 250-SIZE 10240000
@@ -262,22 +262,23 @@ Escape character is '^]'.
 250-ENHANCEDSTATUSCODES
 250-8BITMIME
 250 DSN
-**AUTH PLAIN AHRlc3QAdGVzdDEyMzQ=**
+AUTH PLAIN AHRlc3QAdGVzdDEyMzQ=
 235 2.0.0 Authentication successful
-**HELO example.com**
+HELO example.com
 250 mail.terdmonk.com
-**MAIL FROM: rene@example.com**
+MAIL FROM: rene@example.com
 250 2.1.0 Ok
-**RCPT TO: rene@terdmonk.com**
+RCPT TO: rene@terdmonk.com
 250 2.1.5 Ok
-**DATA**
-354 End data with <cr><lf>.<cr> <lf>**Subject: testing SASL and SMTP AUTH
+DATA
+354 End data with .
+Subject: testing SASL and SMTP AUTH
 testing 123
-.**
+.
 250 2.0.0 Ok: queued as 8EC765C807B
-**QUIT**
+QUIT
 221 2.0.0 Bye
-Connection closed by foreign host.</lf> </cr></lf></cr>
+Connection closed by foreign host.
 ```
 
 _Commands you need to type are in_ **bold**_._
