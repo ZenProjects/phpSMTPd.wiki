@@ -239,7 +239,7 @@ The following perl command will be able to do the encoding for you, though you w
 $ perl -MMIME::Base64 -e 'print encode_base64("\000insert_username_here\000insert_password_here")'
 ```
 
-_Replace insert_username_here and insert_password_here with the username and password you used when creating the SASL account_
+Replace **insert_username_here** and **insert_password_here** with the **username** and **password** you used when creating the SASL account.
 
 ```
 $ telnet mail.terdmonk.com 25
@@ -277,11 +277,9 @@ QUIT
 Connection closed by foreign host.
 ```
 
-_Commands you need to type are in_ **bold**_._
+_Substitute_ **terdmonk.com** _with your own_ **domain name**.
 
-_Substitute terdmonk.com with your own domain name._
-
-_The base64 encoded string AHRlc3QAdGVzdDEyMzQ= is a test SASL account_
+_The base64 encoded string `AHRlc3QAdGVzdDEyMzQ=` is a test SASL account_
 
 ### Testing TLS
 
