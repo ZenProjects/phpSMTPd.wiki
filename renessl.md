@@ -139,11 +139,7 @@ _Substitute terdmonk.com with your own domain name._
 
 Postfix supports SASL which will be used to authenticate remote SMTP clients. SASL can also be used to authenticate the Postfix SMTP client to a remote SMTP server.
 
-Installing SASL is beyond the scope of this tutorial. If your Linux distribution does not support Cyrus SASL, you can download it from the following FTP site.
-
-```
-ftp://ftp.andrew.cmu.edu/pub/cyrus-mail
-```
+Installing SASL is beyond the scope of this tutorial. If your Linux distribution does not support Cyrus SASL, you can download it from the cyrusimap project github page : `https://github.com/cyrusimap/cyrus-sasl` and `http://www.postfix.org/SASL_README.html`.
 
 Cyrus SASL provides the sasl authentication server which is a daemon process that authentication requests on behalf of the SASL library.
 
